@@ -441,20 +441,7 @@ docker network ls
 ---
 
 
-## 8. (심화) 도커 이미지 최적화/베스트 프랙티스
-
-- **작고 경량화된 베이스 이미지 사용 권장**:  
-    python:3.11-alpine, node:20-alpine, nginx:alpine 등
-- **레이어 최소화, 캐시 활용**:  
-    requirements.txt 등 의존성 파일을 먼저 복사/설치
-- **불필요 파일 COPY 안 하기**:  
-    `.dockerignore` 파일을 활용해, .git, __pycache__ 등 배제
-- **환경 변수/시크릿 관리 주의**:  
-    중요한 정보(패스워드 등)는 build/run 시점에 ARG/ENV로 주입, .env 파일 활용
-
----
-
-## 9. (FAQ) 실습 중 자주 묻는 질문 Q&A
+## 8. (FAQ) 실습 중 자주 묻는 질문 Q&A
 
 - **Q. Docker 빌드 시 "permission denied"가 발생해요!**
     - A: Linux에서는 `sudo` 권한(또는 docker 그룹 유저) 필수. Windows/Mac은 권한 별 이슈 드뭄.
@@ -465,7 +452,7 @@ docker network ls
 
 ---
 
-## 10. [응용실습] 여러 환경에서 Hello World 실행해 보기
+## 9. 여러 환경에서 Hello World 실행해 보기
 
 실습: OS별로 아래 명령으로 hello-world 테스트
 
