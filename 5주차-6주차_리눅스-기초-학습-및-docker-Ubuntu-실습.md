@@ -94,6 +94,94 @@
 이 순서만 따라도 VSCode로 Ubuntu 서버를 띄워 실무적인 파일 편집·터미널 명령·간단한 디버깅 작업을 수행할 수 있습니다.
 
 ---
+좋습니다. 팀원들이 한눈에 보고 바로 따라 할 수 있도록 **간단한 단계별 가이드**로 다시 정리해 드릴게요. 불필요한 설명은 줄이고, 꼭 필요한 명령어와 확인 포인트만 남겼습니다.  
+
+---
+
+# 🐳 Docker Ubuntu 개발환경 빠른 가이드
+
+## 1. 사전 준비
+- **Docker Desktop 실행 확인**
+  ```powershell
+  docker version
+  ```
+- **SSH 키 확인/생성**
+  ```powershell
+  Test-Path $env:USERPROFILE\.ssh\id_ed25519.pub
+  ssh-keygen -t ed25519   # 없으면 생성
+  ```
+- **작업 폴더**
+  ```
+  C:\Users\hanmy\docker_study\5+6_week
+  ```
+
+---
+
+## 2. 이미지 빌드
+```powershell
+cd C:\Users\hanmy\docker_study\5+6_week
+docker build -t ubuntu-dev .
+```
+- 성공 확인: `docker images`
+
+---
+
+## 3. 컨테이너 실행
+```powershell
+docker run -d --name ubuntu-dev -p 2222:22 ubuntu-dev
+```
+- 확인:  
+  ```powershell
+  docker ps
+  ```
+  → `0.0.0.0:2222->22/tcp` 표시
+
+---
+
+## 4. SSH 키 등록
+```powershell
+docker cp "$env:USERPROFILE\.ssh\id_ed25519.pub" ubuntu-dev:/tmp/id_ed.pub
+docker exec -it ubuntu-dev bash -c "mkdir -p /home/vscode/.ssh && cat /tmp/id_ed.pub >> /home/vscode/.ssh/authorized_keys && chown -R vscode:vscode /home/vscode/.ssh && chmod 700 /home/vscode/.ssh && chmod 600 /home/vscode/.ssh/authorized_keys && rm -f /tmp/id_ed.pub"
+```
+
+---
+
+## 5. SSH 접속
+```powershell
+ssh -p 2222 vscode@localhost
+```
+- 문제 시 디버그:
+  ```powershell
+  ssh -vvv -p 2222 vscode@localhost
+  ```
+
+---
+
+
+## 6. 정리/재빌드
+- 컨테이너 중지/삭제:
+  ```powershell
+  docker stop ubuntu-dev && docker rm ubuntu-dev
+  ```
+- 이미지 삭제:
+  ```powershell
+  docker rmi ubuntu-dev
+  ```
+- 재빌드 후 실행:
+  ```powershell
+  docker build -t ubuntu-dev .
+  docker run -d --name ubuntu-dev -p 2222:22 ubuntu-dev
+  ```
+
+---
+
+## 8. 자주 발생하는 문제
+- **Docker 연결 안 됨** → Docker Desktop 실행  
+- **포트 매핑 없음** → 컨테이너 삭제 후 `-p 2222:22` 옵션으로 재실행  
+- **SSH 인증 실패** → 권한(700/600) 확인, CRLF 제거  
+- **sshd 실행 안 됨** → `docker logs ubuntu-dev` 확인  
+
+---
 
 출처  
 - VSCode Remote-SSH 사용법 및 원격 개발 흐름 가이드.[링크](https://blog.naver.com/dhznsdl/223694425397)  
