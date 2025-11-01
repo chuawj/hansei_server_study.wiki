@@ -182,7 +182,28 @@ ssh -p 2222 vscode@localhost
 - **sshd 실행 안 됨** → `docker logs ubuntu-dev` 확인  
 
 ---
+## 실행 과정 요약
+```
+# 1) 모든 컨테이너 상태 확인
+docker ps -a
 
+# 2) 기존 컨테이너 시작 (이름 또는 ID 중 하나 사용)
+docker start ubuntu-dev
+# 또는
+docker start 714b46ced554
+
+# 3) (안될시에) 기존 컨테이너 제거 후 포트 매핑하여 새로 실행
+docker rm -f ubuntu-dev
+docker run -d --name ubuntu-dev -p 2222:22 ubuntu-dev
+
+# 4) 호스트 공개키를 컨테이너에 복사하고 authorized_keys 덮어쓰기 (CRLF 제거 포함)
+docker cp "$env:USERPROFILE\.ssh\id_ed25519.pub" ubuntu-dev:/tmp/id_ed.pub
+docker exec ubuntu-dev bash -lc "mkdir -p /home/vscode/.ssh && sed -e 's/\r$//' /tmp/id_ed.pub > /home/vscode/.ssh/authorized_keys && chown -R vscode:vscode /home/vscode/.ssh && chmod 700 /home/vscode/.ssh && chmod 600 /home/vscode/.ssh/authorized_keys && rm -f /tmp/id_ed.pub"
+
+# 5) SSH 접속 테스트 (개인키 명시, 상세 로그)
+ssh -i "$env:USERPROFILE\.ssh\id_ed25519" -vvv -p 2222 vscode@localhost
+```
+--- 
 출처  
 - VSCode Remote-SSH 사용법 및 원격 개발 흐름 가이드.[링크](https://blog.naver.com/dhznsdl/223694425397)  
 - Ubuntu에서 SSH 서버 설치·서비스 관리·방화벽·로그 확인 관련 실습 가이드 및 튜토리얼.[링크](https://www.linux.digibeatrix.com/ko/development-environment-setup/ubuntu-vscode-install-setup-guide/)
