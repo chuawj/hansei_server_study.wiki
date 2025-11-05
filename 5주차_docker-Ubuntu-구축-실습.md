@@ -98,7 +98,7 @@
 
 ---
 
-# 🐳 Docker Ubuntu 개발환경 빠른 가이드
+#  Docker Ubuntu 개발환경 빠른 가이드
 
 ## 1. 사전 준비
 - **Docker Desktop 실행 확인**
