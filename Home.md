@@ -27,8 +27,8 @@
 2주차 | Docker 컨테이너와 이미지 | Docker 이미지 생성, 컨테이너 실행 및 관리
 3주차 | Dockerfile 작성법 | Dockerfile을 통한 커스텀 이미지 만들기
 4주차 | 웹 서버 구축 | Nginx 또는 Apache를 Docker로 배포해보기
-5주차 | 리눅스 학습 | Ubuntu 기반 리눅스 명령어, 사용자/권한/파일 시스템 이해
-6주차 | 리눅스 서버 구축 | 리눅스 환경에서 Ubuntu Server 설치 및 운영, SSH 설정
+5주차 | 리눅스 서버 구축  | Ubuntu Server 설치 및 운영, SSH 설정
+6주차 | 리눅스 학습 |  Ubuntu Server 환경 실습
 7주차 | 데이터베이스 서버 | MySQL/PostgreSQL 컨테이너로 DB 서버 구성
 8주차 | 백엔드 서버 연동 | Node.js 또는 Python Flask 서버와 DB 연동 실습
 9주차 | 서버 모니터링 실습 (Prometheus + Grafana) | Prometheus와 Grafana를 활용한 서버 상태 모니터링 및 시각화 실습
