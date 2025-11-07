@@ -72,6 +72,11 @@ docker-compose logs -f web
 docker-compose up --build
 ```
 
+서버 중지:
+```
+cd c:\Users\hanmy\doker_study\6_week; docker-compose down
+```
+
 ---
 
 ## 동작 확인(테스트)
