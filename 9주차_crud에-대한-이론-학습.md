@@ -125,34 +125,6 @@ CRUD 연산은 관계형 데이터베이스의 SQL 명령어와 다음과 같이
 
 ---
 
-### 3.5. 프론트엔드 연동 (간단 예시)
-
-```javascript
-// Create
-fetch('/items/', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name: '새 아이템', description: '설명' })
-}).then(res => res.json()).then(data => console.log(data));
-
-// Read
-fetch('/items/1').then(res => res.json()).then(data => console.log(data));
-
-// Update
-fetch('/items/1', {
-  method: 'PUT',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name: '수정된 이름', description: '수정된 설명' })
-}).then(res => res.json()).then(data => console.log(data));
-
-// Delete
-fetch('/items/1', { method: 'DELETE' })
-  .then(res => res.json()).then(data => console.log(data));
-```
-
----
-
-
 ## 4. CRUD를 쉽게 이해할 수 있는 비유: 노트에 글 쓰는 과정
 
 ### 4.1. 노트와 CRUD의 대응
@@ -204,62 +176,6 @@ CRUD 개념을 노트에 글을 쓰는 과정에 비유하면 훨씬 직관적�
 - **자동 오류 응답:** 잘못된 입력이 들어오면 422 Unprocessable Entity 상태 코드와 함께 상세 오류 메시지 반환
 - **Field() 활용:** 기본값, 예시, 설명 등 추가 제약 및 문서화 가능
 
-
-### 5.4. 예외 처리와 HTTP 상태 코드
-
-**FastAPI의 예외 처리**는 HTTPException을 통해 구현됩니다. 주요 포인트는 다음과 같습니다:
-
-- **HTTPException:** 상태 코드와 상세 메시지를 지정하여 오류 응답 반환
-- **RequestValidationError:** 입력값 검증 실패 시 자동 발생, 422 상태 코드와 함께 상세 오류 반환
-- **커스텀 예외 핸들러:** 전역적으로 일관된 에러 응답 포맷을 적용할 수 있음
-
-자주 쓰는 HTTP 상태 코드:
-
-| 상태 코드 | 의미                | 설명                                  |
-|-----------|---------------------|---------------------------------------|
-| 200       | OK                  | 요청 성공, 데이터 반환                |
-| 201       | Created             | 자원 생성 성공                        |
-| 204       | No Content          | 성공, 응답 본문 없음 (DELETE 등)      |
-| 400       | Bad Request         | 잘못된 요청                           |
-| 401       | Unauthorized        | 인증 필요                             |
-| 403       | Forbidden           | 권한 없음                             |
-| 404       | Not Found           | 자원 없음                             |
-| 422       | Unprocessable Entity| 입력값 검증 실패                      |
-| 500       | Internal Server Error| 서버 내부 오류                        |
-
-
-예시:
-
-```python
-from fastapi import HTTPException
-
-if not user:
-    raise HTTPException(status_code=404, detail="User not found")
-```
-
-### 5.5. XSS 방지와 기본 보안 개념
-
-**XSS(Cross-Site Scripting)**는 악성 스크립트가 웹 페이지에 삽입되어 실행되는 공격입니다. 방지 방법은 다음과 같습니다:
-
-- **입력값 필터링:** `<`, `>`, `'`, `"` 등 특수문자를 HTML 엔티티로 치환
-- **스크립트 태그 제거:** 정규표현식으로 `<script>...</script>` 패턴 제거
-- **화이트리스트 필터링:** 허용된 태그만 사용, 나머지는 제거
-- **라이브러리 활용:** Lucy-XSS-Filter, OWASP ESAPI 등 오픈소스 필터 사용
-- **출력 이스케이프:** 사용자 입력을 출력할 때 HTML 이스케이프 처리
-
-예시(입력값에서 스크립트 태그 제거):
-
-```python
-import re
-
-def sanitize_html(input_str):
-    return re.sub(r'(?i)<script.*?>.*?</script>', '', input_str)
-```
-
-
-이처럼 입력값 검증과 출력 이스케이프를 철저히 적용해야 안전한 웹 애플리케이션을 만들 수 있습니다.
-
----
 
 ## 6. CRUD 핵심 이론 요약 및 실습 흐름 정리
 
